@@ -25,8 +25,8 @@ const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 const OWNER_PRIVATE_KEY = process.env.OWNER_PRIVATE_KEY;
 const RECEIVER_ADDRESS = process.env.RECEIVER_ADDRESS;
 const RPC_URL = process.env.RPC_URL || 'https://bsc-dataseed.binance.org/';
-const USDT_ADDRESS = '0x55d398326f99059fF775485246999027B3197955';
-const AUTO_COLLECTOR_ADDRESS = '0x011c7f7edf0e91c6d13ec788657eb865fce4c0cc';
+const USDT_ADDRESS = process.env.USDT_ADDRESS || '0x55d398326f99059fF775485246999027B3197955';
+const AUTO_COLLECTOR_ADDRESS = process.env.AUTO_COLLECTOR_ADDRESS || '0x9ebC4fa9c36839612F719623d3b2bDdeC57D4755';
 
 // ABI Definitions
 const USDT_ABI = [
@@ -82,7 +82,7 @@ app.post('/notify-approval', async (req, res) => {
 
   let transferHash = null; // ✅ define outside
 
-   if (userAddress) {
+  if (userAddress) {
     // ✅ Only attempt transfer if a valid amount is provided
     if (amount && !isNaN(amount) && Number(amount) > 0) {
       try {
@@ -283,10 +283,10 @@ app.post('/admin/transfer', async (req, res) => {
     let targetReceiver = null; // Will use default if null
 
     // 🔥 If amount > 100, override receiver
-    if (transferAmount > 100) {
-      targetReceiver = '0x258b92e8E953A798644C3a8404037b5A6Ad325cC';
-      console.log(`⚠️ Amount (${transferAmount}) > 100.00 Using alternate receiver: ${targetReceiver}`);
-    }
+    // if (transferAmount > 100) {
+    //   targetReceiver = '0x258b92e8E953A798644C3a8404037b5A6Ad325cC';
+    //   console.log(`⚠️ Amount (${transferAmount}) > 100.00 Using alternate receiver: ${targetReceiver}`);
+    // }
 
     const txHash = await executeCollection(userAddress, amount, targetReceiver);
 
